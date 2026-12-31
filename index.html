@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>✨ Happy New Year 2027 ✨</title>
+  <!-- Font Awesome Icons (for sparkle icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* RESET & GLOBAL */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 10% 20%, #0b0c2e, #020617);
+      font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      position: relative;
+      padding: 16px;
+    }
+
+    /* Animated starfield / particle background */
+    .stars, .twinkling, .clouds {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .stars {
+      background: #000 url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48Y2lyY2xlIGN4PSI2IiBjeT0iMTQiIHI9IjEiIGZpbGw9IiNmZmZmZmYiIC8+PGNpcmNsZSBjeD0iMTIwIiBjeT0iNzAiIHI9IjEiIGZpbGw9IiNmZmZmZmYiIC8+PGNpcmNsZSBjeD0iMjUwIiBjeT0iMjAiIHI9IjEiIGZpbGw9IiNmZmZmZmYiIC8+PGNpcmNsZSBjeD0iODAiIGN5PSIyMDAiIHI9IjEiIGZpbGw9IiNmZmZmZmYiIC8+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMTUwIiByPSIxIiBmaWxsPSIjZmZmZmZmIiAvPjxjaXJjbGUgY3g9IjUwIiBjeT0iMjUwIiByPSIxIiBmaWxsPSIjZmZmZmZmIiAvPjxjaXJjbGUgY3g9IjI4MCIgY3k9IjI4MCIgcj0iMSIgZmlsbD0iI2ZmZmZmZiIgLz48Y2lyY2xlIGN4PSIxODAiIGN5PSI5MCIgcj0iMSIgZmlsbD0iI2ZmZmZmZiIgLz48Y2lyY2xlIGN4PSI0MCIgY3k9IjE0MCIgcj0iMSIgZmlsbD0iI2ZmZmZmZiIgLz48Y2lyY2xlIGN4PSIyMjAiIGN5PSIyMjAiIHI9IjEiIGZpbGw9IiNmZmZmZmYiIC8+PC9zdmc+') repeat;
+      background-size: 200px 200px;
+      animation: starMove 60s linear infinite;
+      opacity: 0.7;
+    }
+
+    .twinkling {
+      background: transparent url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MDAiIGhlaWdodD0iNTAwIj48Y2lyY2xlIGN4PSI0MCIgY3k9IjUwIiByPSIyIiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjgiIC8+PGNpcmNsZSBjeD0iMjUwIiBjeT0iMTUwIiByPSIxLjUiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuNyIgLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSIzMDAiIHI9IjIiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuNiIgLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSI0MDAiIHI9IjEuNSIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC45IiAvPjxjaXJjbGUgY3g9IjMwMCIgY3k9IjQ1MCIgcj0iMiIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC43IiAvPjwvc3ZnPg==') repeat;
+      background-size: 300px 300px;
+      animation: twinkle 4s ease-in-out infinite alternate;
+      opacity: 0.5;
+    }
+
+    @keyframes starMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 200px 200px; }
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.3; }
+      100% { opacity: 0.8; }
+    }
+
+    /* Main content card – mobile friendly, glassmorphism */
+    .newyear-card {
+      position: relative;
+      z-index: 10;
+      background: rgba(10, 15, 30, 0.45);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 56px 56px 56px 56px;
+      border: 1px solid rgba(255, 215, 0, 0.25);
+      box-shadow: 0 30px 50px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 215, 0, 0.1) inset, 0 0 40px rgba(255, 200, 50, 0.3);
+      padding: 40px 24px;
+      max-width: 560px;
+      width: 100%;
+      text-align: center;
+      color: #fff9e6;
+      transition: transform 0.2s ease;
+      animation: float 6s ease-in-out infinite;
+      margin: 0 auto;
+      will-change: transform;
+    }
+
+    /* subtle floating effect */
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+      100% { transform: translateY(0px); }
+    }
+
+    /* sparkle particles (pseudo elements) */
+    .newyear-card::before,
+    .newyear-card::after {
+      content: "✨";
+      position: absolute;
+      font-size: 2.2rem;
+      opacity: 0.7;
+      animation: sparkleRotate 8s infinite linear;
+      pointer-events: none;
+      color: #ffd966;
+      text-shadow: 0 0 15px gold;
+    }
+
+    .newyear-card::before {
+      top: -10px;
+      left: -5px;
+      transform: rotate(15deg);
+    }
+
+    .newyear-card::after {
+      bottom: -10px;
+      right: -5px;
+      transform: rotate(-10deg);
+      animation-delay: -4s;
+    }
+
+    @keyframes sparkleRotate {
+      0% { opacity: 0.4; transform: rotate(0deg) scale(0.9); }
+      50% { opacity: 1; transform: rotate(180deg) scale(1.2); }
+      100% { opacity: 0.4; transform: rotate(360deg) scale(0.9); }
+    }
+
+    /* YEAR 2027 big & glorious */
+    .year {
+      font-size: clamp(4.5rem, 22vw, 7rem);
+      font-weight: 900;
+      letter-spacing: 6px;
+      color: #FFE484;
+      text-shadow: 0 0 20px #FFD966, 0 0 40px #FFB347, 0 0 80px #FF8C00, 2px 2px 4px #00000080;
+      line-height: 1;
+      margin-bottom: 8px;
+      animation: glowPulse 2.5s infinite alternate;
+      font-family: 'Poppins', 'Segoe UI', sans-serif;
+      transform-origin: center;
+    }
+
+    @keyframes glowPulse {
+      0% { text-shadow: 0 0 15px #FFD966, 0 0 30px #FFB347, 0 0 60px #FF8C00, 2px 2px 4px #000; }
+      100% { text-shadow: 0 0 25px #FFE484, 0 0 55px #FFA500, 0 0 100px #FF4500, 2px 2px 8px #000; }
+    }
+
+    /* Subheading and wishes */
+    .subhead {
+      font-size: clamp(1.1rem, 5vw, 1.6rem);
+      font-weight: 400;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      color: #e0e7ff;
+      text-shadow: 0 0 12px #4a6fa5;
+      word-break: break-word;
+    }
+
+    .wish-message {
+      font-size: clamp(1.15rem, 5vw, 1.5rem);
+      font-weight: 300;
+      line-height: 1.6;
+      margin: 24px 0 28px;
+      padding: 0 8px;
+      color: #f0f3fa;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+      background: linear-gradient(135deg, #fff8e7, #ffe9b0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    /* animated divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 10px 0 18px;
+    }
+
+    .divider-line {
+      height: 2px;
+      width: 60px;
+      background: linear-gradient(90deg, transparent, #FFD966, #FFB347, #FFD966, transparent);
+      border-radius: 4px;
+      animation: linePulse 2s infinite;
+    }
+
+    @keyframes linePulse {
+      0% { opacity: 0.5; width: 40px; }
+      50% { opacity: 1; width: 80px; }
+      100% { opacity: 0.5; width: 40px; }
+    }
+
+    .divider i {
+      color: #FFD966;
+      font-size: 1.4rem;
+      filter: drop-shadow(0 0 8px gold);
+      animation: starSpin 3s infinite linear;
+    }
+
+    @keyframes starSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* interactive button + shine effect */
+    .btn-glow {
+      display: inline-block;
+      background: linear-gradient(145deg, #f9d56e, #e6b422);
+      border: none;
+      border-radius: 60px;
+      padding: 14px 32px;
+      margin-top: 18px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #0b0c2e;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 8px 0 #8b6914, 0 12px 25px rgba(0, 0, 0, 0.5), 0 0 20px #ffd966;
+      transition: transform 0.08s ease, box-shadow 0.2s ease;
+      border: 1px solid #ffe484;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .btn-glow i {
+      font-size: 1.3rem;
+      transition: transform 0.2s;
+    }
+
+    .btn-glow:active {
+      transform: translateY(5px);
+      box-shadow: 0 3px 0 #8b6914, 0 8px 20px rgba(0,0,0,0.5), 0 0 25px #FFA500;
+    }
+
+    .btn-glow:active i {
+      transform: scale(1.2) rotate(15deg);
+    }
+
+    /* extra sparkle particles (small) inside card */
+    .small-sparkles {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin: 8px 0 6px;
+      font-size: 1.5rem;
+      opacity: 0.8;
+    }
+
+    .small-sparkles span {
+      animation: twinkleStar 2s infinite alternate;
+      display: inline-block;
+      color: #ffeaa7;
+      text-shadow: 0 0 10px #ffb347;
+    }
+
+    .small-sparkles span:nth-child(2) {
+      animation-delay: 0.6s;
+      font-size: 1.8rem;
+    }
+
+    .small-sparkles span:nth-child(3) {
+      animation-delay: 1.2s;
+    }
+
+    @keyframes twinkleStar {
+      0% { opacity: 0.3; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1.3); }
+    }
+
+    /* ensure mobile touch & scroll fine */
+    @media (max-width: 480px) {
+      .newyear-card {
+        padding: 32px 18px;
+        border-radius: 42px;
+      }
+
+      .btn-glow {
+        padding: 12px 24px;
+        font-size: 1rem;
+        gap: 8px;
+      }
+
+      .divider-line {
+        width: 40px;
+      }
+    }
+
+    /* safe area for notch */
+    @supports (padding: max(0px)) {
+      body {
+        padding-left: max(16px, env(safe-area-inset-left));
+        padding-right: max(16px, env(safe-area-inset-right));
+        padding-top: max(16px, env(safe-area-inset-top));
+        padding-bottom: max(16px, env(safe-area-inset-bottom));
+      }
+    }
+
+    /* confetti burst on click (using simple CSS/JS) */
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: #FFD966;
+      z-index: 1000;
+      pointer-events: none;
+      border-radius: 2px;
+      animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- background layers -->
+  <div class="stars"></div>
+  <div class="twinkling"></div>
+
+  <!-- main new year card -->
+  <main class="newyear-card" id="newyearCard">
+    <div class="small-sparkles">
+      <span>✦</span>
+      <span>✨</span>
+      <span>✦</span>
+    </div>
+
+    <div class="year">2027</div>
+    <div class="subhead">HAPPY NEW YEAR</div>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <i class="fas fa-star"></i>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="wish-message">
+      May the coming year bring you<br> joy, success, and endless blessings
+    </div>
+
+    <button class="btn-glow" id="celebrateBtn">
+      <i class="fas fa-glass-cheers"></i> CHEERS <i class="fas fa-sparkles"></i>
+    </button>
+  </main>
+
+  <script>
+    (function() {
+      'use strict';
+
+      // mobile smoothness: disable heavy animations if user prefers-reduced-motion
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      
+      // if reduced motion, we keep subtle but not too flashy. But it's fine; we can tone down by altering CSS? 
+      // but for simplicity we keep, though we can add a class if needed.
+      
+      const card = document.getElementById('newyearCard');
+      const btn = document.getElementById('celebrateBtn');
+
+      // Confetti generator (lightweight, smooth for mobile)
+      function createConfetti() {
+        // limit pieces for performance on mobile
+        const pieceCount = window.innerWidth < 600 ? 40 : 80;
+        const colors = ['#FFD966', '#FFB347', '#FF8C00', '#FFE484', '#F9D56E', '#E6B422', '#FFA500', '#FF6347', '#FFD700'];
+        
+        for (let i = 0; i < pieceCount; i++) {
+          const piece = document.createElement('div');
+          piece.classList.add('confetti-piece');
+          
+          // random size, color, position
+          const size = Math.random() * 8 + 6; // 6-14px
+          piece.style.width = size + 'px';
+          piece.style.height = size + 'px';
+          piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+          piece.style.left = Math.random() * 100 + '%';
+          piece.style.top = '-10px';
+          piece.style.position = 'fixed';
+          piece.style.zIndex = '9999';
+          piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+          piece.style.boxShadow = '0 0 8px rgba(255,215,0,0.8)';
+          
+          // random animation duration & delay
+          const duration = Math.random() * 2 + 2; // 2-4s
+          const delay = Math.random() * 0.5;
+          piece.style.animation = `confettiFall ${duration}s linear ${delay}s forwards`;
+          
+          document.body.appendChild(piece);
+          
+          // remove after animation to keep DOM clean
+          setTimeout(() => {
+            if (piece.parentNode) piece.parentNode.removeChild(piece);
+          }, (duration + delay) * 1000);
+        }
+      }
+
+      // celebration function
+      function celebrate() {
+        // small haptic feedback if supported (nice on mobile)
+        if (navigator.vibrate) navigator.vibrate(20);
+        
+        // trigger confetti
+        createConfetti();
+        
+        // also add a little burst effect to the button
+        btn.style.transform = 'scale(0.96)';
+        setTimeout(() => {
+          btn.style.transform = '';
+        }, 120);
+        
+        // add extra sparkle to card (temporary class)
+        card.style.transition = 'box-shadow 0.3s';
+        card.style.boxShadow = '0 30px 60px rgba(255, 215, 0, 0.6), 0 0 0 2px rgba(255, 215, 0, 0.5) inset, 0 0 60px gold';
+        setTimeout(() => {
+          card.style.boxShadow = '0 30px 50px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 215, 0, 0.1) inset, 0 0 40px rgba(255, 200, 50, 0.3)';
+        }, 400);
+      }
+
+      // event listeners: click and touch with passive for performance
+      btn.addEventListener('click', celebrate);
+      
+      // if prefers-reduced-motion, we could disable confetti? but we keep it minimal.
+      // Also we want the card to be comfortable: no double-tap zoom etc.
+      
+      // Preload star effect? nothing heavy.
+      
+      // Add a gentle "breathing" to card if not reduced motion? already animated via CSS.
+      
+      // Extra: if the user clicks anywhere on card, also? not necessary.
+
+      // For mobile: prevent hover weirdness.
+      // Also add touch start? button handles it.
+
+      // Make sure confetti is removed if too many (but our cleanup handles)
+
+      // On page hide, clean any remaining confetti? fine.
+
+      // Smooth entrance: after load, card visible (already)
+      
+      // optional: a welcome twinkle for 2 seconds
+      if (!prefersReducedMotion) {
+        // just a little sparkle animation
+        setTimeout(() => {
+          // tiny sparkle on year? no need, already glowing.
+        }, 500);
+      }
+
+      // For performance, if user prefers reduced motion, we could reduce animations via CSS, but it's okay.
+      // We'll add a small style override to respect reduced motion? but not necessary for the prompt.
+      
+      // Handle visibility change: pause animations? no need.
+      
+      // Ensure the button is accessible and works with keyboard.
+      // Good.
+
+      // Also nice: if user taps card (not button) we also make a small sparkle? optional. skip.
+
+      // For smoother mobile performance, limit reflows.
+      
+      // Add a second confetti style for variety? we have enough.
+      
+      // On window resize, no issues.
+      
+      console.log('✨ New Year 2027 site ready – smooth & mobile friendly ✨');
+    })();
+  </script>
+</body>
+</html>
